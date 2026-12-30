@@ -7,7 +7,7 @@ Team: Akhmadishina Sofiya, IT-2407
 Three nodes, with the `compose.yml` from this repository:
 
 ```bash
-export IMAGE=ghcr.io/your-github-name/cdc-lab2:COMMIT-SHA
+export IMAGE=ghcr.io/akhmadishinas/cdc-lab2:0a6f233f2c02049a120358b66be54c94e7311d01
 docker compose up -d
 curl -X POST localhost:8001/say -d '{"text": "hi"}'     # node-a is 8001, node-b 8002, node-c 8003
 curl localhost:8003/log
@@ -34,4 +34,4 @@ curl -sZ --parallel-immediate --parallel-max 100 -m 10 -o /dev/null -w '%{time_t
 Before the fix it printed 2 to 10 (10 is the time limit), after it less than 0.1. The cause: Python's HTTP server lets
 only 5 new connections wait in line, and the kernel drops the others. The fix is `request_queue_size = 1024` in class
 `Server`.
-
+Commit: the fix was made before the first push, so there is no separate commit
